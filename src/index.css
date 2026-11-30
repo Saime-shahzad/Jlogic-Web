@@ -28,6 +28,8 @@ h3 { font-size: 18px; margin-bottom: 10px; }
 .btn { display: inline-block; padding: 13px 24px; border-radius: 8px; font-weight: 600; font-size: 15px; border: 1px solid var(--border); cursor: pointer; background: transparent; color: var(--text); transition: transform .15s, background .2s; }
 .btn:hover { transform: translateY(-2px); }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+.btn.primary:hover { color: var(--accent-text); background: #b81420; border-color: #b81420; }
+.links a:not(.btn):hover { color: var(--accent); }
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 28px; transition: transform .2s, border-color .2s; }
 .card:hover { transform: translateY(-4px); border-color: var(--accent); }
 .num { color: var(--accent); font-weight: 700; font-size: 13px; letter-spacing: .1em; margin-bottom: 12px; }
@@ -42,7 +44,7 @@ h3 { font-size: 18px; margin-bottom: 10px; }
 /* nav */
 header { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
 .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
-.logo { height: 34px; filter: var(--logo-filter); display: block; }
+.logo { height: 56px; filter: var(--logo-filter); display: block; }
 .links { display: flex; align-items: center; gap: 26px; font-size: 14.5px; font-weight: 500; }
 .links a:hover { color: var(--accent); }
 .icon-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); width: 38px; height: 38px; border-radius: 10px; cursor: pointer; font-size: 17px; }
@@ -50,7 +52,41 @@ header { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, v
 
 /* hero */
 .hero { padding: 120px 0 90px; position: relative; overflow: hidden; }
-.hero::before { content: ""; position: absolute; inset: -20% -10% auto auto; width: 620px; height: 620px; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, transparent), transparent 65%); pointer-events: none; }
+
+/* background slider */
+.hero-bg { position: absolute; inset: 0; z-index: 0; }
+.hero-bg-img {
+  position: absolute; inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 1.2s ease, transform 6s ease-out;
+}
+.hero-bg-img.on { opacity: 1; transform: scale(1); }
+
+/* overlay: text readable rakhta hai (light + dark dono theme) */
+.hero-bg-overlay {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg,
+      color-mix(in srgb, var(--bg) 92%, transparent) 0%,
+      color-mix(in srgb, var(--bg) 70%, transparent) 55%,
+      color-mix(in srgb, var(--bg) 40%, transparent) 100%),
+    linear-gradient(to top, var(--bg), transparent 35%);
+}
+
+/* accent glow overlay ke upar */
+.hero::before {
+  content: ""; position: absolute; inset: -20% -10% auto auto;
+  width: 620px; height: 620px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, transparent), transparent 65%);
+  pointer-events: none; z-index: 1;
+}
+
+/* content sab se upar */
+.hero .wrap { position: relative; z-index: 2; }
+
 .hero .btns { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 32px; }
 .slide { margin-top: 56px; display: flex; align-items: center; gap: 16px; color: var(--muted); font-size: 14px; }
 .slide b { color: var(--text); }
@@ -62,7 +98,6 @@ header { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, v
 .stats span { color: var(--muted); font-size: 14px; }
 .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 44px; }
 .chip { border: 1px solid var(--border); background: var(--surface); padding: 7px 14px; border-radius: 99px; font-size: 13px; color: var(--muted); }
-
 /* about */
 .two { display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: start; }
 .two p { color: var(--muted); margin-bottom: 16px; }

@@ -1,7 +1,15 @@
 import { useEffect, useState } from "react";
+import navLogo from "../src/assets/nav1logo.png"
+import DC1 from "../src/assets/data-senter-1.avif"
 
 const LOGO = "https://base44.app/api/apps/6b07eb9bbda80ef129282b5b/files/mp/public/6b07eb9bbda80ef129282b5b/0787b75519aa4548fc67228056fa0cc5_jlogic-logo-white.png";
 const EMAIL = "info@jlogic.com.pk";
+const BG_IMAGES = [
+  navLogo,
+  DC1,
+
+];
+
 
 const NAV = [["About", "#about"], ["Solutions", "#solutions"], ["Why Jlogic", "#why"], ["Partners", "#partners"], ["Careers", "#careers"]];
 const SLIDES = [
@@ -56,19 +64,21 @@ function Head({ n, eyebrow, title, text }) {
 
 function useTheme() {
   const [theme, setTheme] = useState(() => document.documentElement.getAttribute("data-theme") || "dark");
+  const [changeImage, setChangeImage] = useState();
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
     try { localStorage.setItem("theme", theme); } catch (e) {}
-  }, [theme]);
-  return [theme, () => setTheme((t) => (t === "dark" ? "light" : "dark"))];
+    setChangeImage(navLogo)
+  }, [theme , changeImage]);
+  return [theme, () => setTheme((t) => (t === "dark" ? "light" : "dark")) , changeImage ,() =>((setChangeImage(navLogo) )) ];
 }
 
-function Nav({ theme, toggle }) {
+function Nav({ theme, toggle  , changeImage}) {
   const [open, setOpen] = useState(false);
   return (
     <header>
       <div className="wrap nav">
-        <a href="#home"><img className="logo" src={LOGO} alt="Jlogic Innovations" /></a>
+        <a href="#home"><img className="logo" src={LOGO} width="70px" height="56px" alt="Jlogic Innovations" /></a>
         <nav className={"links" + (open ? " open" : "")} onClick={() => setOpen(false)}>
           {NAV.map(([t, h]) => <a key={h} href={h}>{t}</a>)}
           <a className="btn primary" href="#contact">Get in touch</a>
@@ -81,18 +91,120 @@ function Nav({ theme, toggle }) {
     </header>
   );
 }
+function Hero() {
+  const [i, setI] = useState(0);
+
+  // auto slide
+  useEffect(() => {
+    const t = setInterval(() => setI((x) => (x + 1) % SLIDES.length), 4500);
+    return () => clearInterval(t);
+  }, []);
+
+  // images preload (pehli fade smooth rahe)
+  useEffect(() => {
+    BG_IMAGES.forEach((src) => { const img = new Image(); img.src = src; });
+  }, []);
+
+  const active = i % BG_IMAGES.length;
+
+  return (
+    <section className="hero" id="home">
+      <div className="hero-bg" aria-hidden="true">
+        {BG_IMAGES.map((src, k) => (
+          <div
+            key={src}
+            className={"hero-bg-img" + (k === active ? " on" : "")}
+            style={{ backgroundImage: `url(${src})` }}
+          />
+        ))}
+        <div className="hero-bg-overlay" />
+      </div>
+
+      <div className="wrap">
+        <div className="eyebrow">Jlogic Innovations · Karachi, Pakistan</div>
+        <h1>Secure digital world,<br />engineered.</h1>
+        <p className="lead">We design, deploy and support the data protection, network and security foundations behind Pakistan's most demanding IT environments — from the data centre to the endpoint.</p>
+        <div className="btns">
+          <a className="btn primary" href="#contact">Start a conversation</a>
+          <a className="btn" href="#solutions">Explore solutions</a>
+        </div>
+        <div className="slide">
+          <span>{SLIDES[i]}</span>
+          <div className="dots">
+            {SLIDES.map((_, k) => (
+              <button key={k} className={k === i ? "on" : ""} onClick={() => setI(k)} aria-label={"Slide " + (k + 1)} />
+            ))}
+          </div>
+        </div>
+        <div className="stats">
+          <div><strong>07</strong><span>Solution practices</span></div>
+          <div><strong>10+</strong><span>Technology partners</span></div>
+          <div><strong>Karachi</strong><span>Engineers on the ground</span></div>
+        </div>
+        <div className="chips">{CAPS.map((c) => <span className="chip" key={c}>{c}</span>)}</div>
+      </div>
+    </section>
+  );
+}
+function About() {
+  return (
+    <section id="about" className="alt">
+      <div className="wrap two">
+        <div>
+          <Head n={1} eyebrow="About us" title="A multidisciplinary technical team, accountable for the whole stack." />
+          <p>Jlogic Innovations exists to keep our customers ahead in a market that never stands still. Our team carries a deep, multidisciplinary technical background, which lets us take responsibility for the areas that matter most to a business rather than a single product line.</p>
+          <p>We combine infrastructure and application expertise with proven process, so an engagement ends with measurable improvement instead of a stack of hardware. That is what we mean by a secure digital world.</p>
+        </div>
+        <div className="card" style={{ marginTop: 40 }}>
+          <ul>
+            <li>IT strategy, planning and infrastructure design</li>
+            <li>Data protection, backup and disaster recovery</li>
+            <li>Security services and application integration</li>
+          </ul>
+          <div className="tag">Design · Deploy · Support</div>
+        </div>
+      </div>
+    </section>
+  );
+}
+function Solutions() {
+  return (
+    <section id="solutions">
+      <div className="wrap">
+        <Head n={2} eyebrow="Our services" title="Seven practices, one accountable team." text="Every engagement starts with the risk you carry, not a product catalogue. These are the disciplines we deliver end to end." />
+        <div className="grid g3">
+          {SERVICES.map(([t, items], k) => (
+            <div className="card" key={t}>
+              <div className="num">{pad(k + 1)}</div>
+              <h3>{t}</h3>
+              <ul>{items.map((x) => <li key={x}>{x}</li>)}</ul>
+            </div>
+          ))}
+          <div className="card" style={{ display: "flex", flexDirection: "column", justifyContent: "center", gap: 16 }}>
+            <h3>Not sure where to start?</h3>
+            <a className="btn primary" href="#contact">Book a technical consultation</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 
 
 
 export default function App() {
-  const [theme, toggle] = useTheme();
+  const [theme, toggle , changeImage ] = useTheme();
+  console.log("theme" , changeImage);
+  
   return (
     <>
-      <Nav theme={theme} toggle={toggle} />
+      <Nav theme={theme} changeImage={changeImage}  toggle={toggle} />
       <main>
-        {/* <Hero /> */}
-        {/* <About />
+        <Hero />
+        <About />
         <Solutions />
+        {/* 
         <Why />
         <Partners />
         <Customers />
