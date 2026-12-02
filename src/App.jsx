@@ -1,12 +1,17 @@
 import { useEffect, useState } from "react";
 import navLogo from "../src/assets/nav1logo.png"
 import DC1 from "../src/assets/data-senter-1.avif"
+import ban1 from "../src/assets/ban2.jpg"
+import ban2 from "../src/assets/ban3.jpg"
+// import ban3 from "../src/assets/ban4.png"
 
 const LOGO = "https://base44.app/api/apps/6b07eb9bbda80ef129282b5b/files/mp/public/6b07eb9bbda80ef129282b5b/0787b75519aa4548fc67228056fa0cc5_jlogic-logo-white.png";
 const EMAIL = "info@jlogic.com.pk";
 const BG_IMAGES = [
-  navLogo,
+  
   DC1,
+  ban2,
+  // ban3,s
 
 ];
 

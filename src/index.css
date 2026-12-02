@@ -20,12 +20,17 @@ img { max-width: 100%; }
 .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
 section { padding: 96px 0; }
 .alt { background: var(--surface2); }
-.eyebrow { color: var(--accent); font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 14px; }
-h1 { font-size: clamp(40px, 6vw, 68px); line-height: 1.05; letter-spacing: -.02em; margin-bottom: 22px; }
+.eyebrow { color: white; font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 4px; }
+h1 { font-size: clamp(40px, 6vw, 68px); line-height: 1.05;
+  color: white;
+  /* color: #b81420; */
+  
+  letter-spacing: -.02em; margin-bottom: 22px; }
 h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.15; letter-spacing: -.01em; margin-bottom: 16px; max-width: 760px; }
 h3 { font-size: 18px; margin-bottom: 10px; }
-.lead { color: var(--muted); font-size: 18px; max-width: 640px; }
-.btn { display: inline-block; padding: 13px 24px; border-radius: 8px; font-weight: 600; font-size: 15px; border: 1px solid var(--border); cursor: pointer; background: transparent; color: var(--text); transition: transform .15s, background .2s; }
+.lead {   color: white;
+  font-size: 18px; max-width: 640px; }
+.btn { display: inline-block; padding: 13px 24px; border-radius: 8px; font-weight: 600; font-size: 15px; border: 1px solid var(--border); cursor: pointer; background: transparent; color: white; transition: transform .15s, background .2s; }
 .btn:hover { transform: translateY(-2px); }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
 .btn.primary:hover { color: var(--accent-text); background: #b81420; border-color: #b81420; }
@@ -51,7 +56,13 @@ header { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, v
 .burger { display: none; }
 
 /* hero */
-.hero { padding: 120px 0 90px; position: relative; overflow: hidden; }
+.hero { padding: 50px 0 90px; position: relative; overflow: hidden; 
+  height: calc(100svh - var(--header-h));  /* screen ke andar fit */
+  min-height: 560px;                        /* bohat chhoti screen par bhi theek rahe */
+  max-height: 680px;
+}
+
+
 
 /* background slider */
 .hero-bg { position: absolute; inset: 0; z-index: 0; }
@@ -68,12 +79,7 @@ header { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, v
 /* overlay: text readable rakhta hai (light + dark dono theme) */
 .hero-bg-overlay {
   position: absolute; inset: 0;
-  background:
-    linear-gradient(90deg,
-      color-mix(in srgb, var(--bg) 92%, transparent) 0%,
-      color-mix(in srgb, var(--bg) 70%, transparent) 55%,
-      color-mix(in srgb, var(--bg) 40%, transparent) 100%),
-    linear-gradient(to top, var(--bg), transparent 35%);
+ 
 }
 
 /* accent glow overlay ke upar */
@@ -88,16 +94,16 @@ header { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, v
 .hero .wrap { position: relative; z-index: 2; }
 
 .hero .btns { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 32px; }
-.slide { margin-top: 56px; display: flex; align-items: center; gap: 16px; color: var(--muted); font-size: 14px; }
+.slide { margin-top: 16px; display: flex; align-items: center; gap: 16px; color: white; font-size: 14px; }
 .slide b { color: var(--text); }
 .dots { display: flex; gap: 6px; }
 .dots button { width: 22px; height: 4px; border-radius: 2px; border: 0; background: var(--border); cursor: pointer; }
 .dots button.on { background: var(--accent); }
-.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 56px; max-width: 680px; }
-.stats strong { display: block; font-size: 34px; letter-spacing: -.02em; }
-.stats span { color: var(--muted); font-size: 14px; }
-.chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 44px; }
-.chip { border: 1px solid var(--border); background: var(--surface); padding: 7px 14px; border-radius: 99px; font-size: 13px; color: var(--muted); }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); color: #b81420; gap: 20px;  max-width: 680px; }
+.stats strong { display: block;color: white; font-size: 34px; letter-spacing: -.02em; }
+.stats span { color: white; font-size: 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.chip {  background: #b81420; padding: 7px 14px; border-radius: 99px; font-size: 13px; color: white; }
 /* about */
 .two { display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: start; }
 .two p { color: var(--muted); margin-bottom: 16px; }
