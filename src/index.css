@@ -99,7 +99,7 @@ header { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, v
 .dots { display: flex; gap: 6px; }
 .dots button { width: 22px; height: 4px; border-radius: 2px; border: 0; background: var(--border); cursor: pointer; }
 .dots button.on { background: var(--accent); }
-.stats { display: grid; grid-template-columns: repeat(3, 1fr); color: #b81420; gap: 20px;  max-width: 680px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); color: white; gap: 20px;  max-width: 680px; }
 .stats strong { display: block;color: white; font-size: 34px; letter-spacing: -.02em; }
 .stats span { color: white; font-size: 14px; }
 .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
