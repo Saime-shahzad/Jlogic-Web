@@ -127,7 +127,7 @@ function Hero() {
 
       <div className="wrap">
         <div className="eyebrow">Jlogic Innovations · Karachi, Pakistan</div>
-        <h1>Secure digital world,<br />engineered.</h1>
+        <h1>Secure digital worldsssss,<br />engineered.</h1>
         <p className="lead">We design, deploy and support the data protection, network and security foundations behind Pakistan's most demanding IT environments — from the data centre to the endpoint.</p>
         <div className="btns">
           <a className="btn primary" href="#contact">Start a conversation</a>
