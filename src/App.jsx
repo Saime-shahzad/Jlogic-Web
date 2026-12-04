@@ -100,6 +100,7 @@ function Hero() {
   const [i, setI] = useState(0);
 
   // auto slide
+  
   useEffect(() => {
     const t = setInterval(() => setI((x) => (x + 1) % SLIDES.length), 4500);
     return () => clearInterval(t);
