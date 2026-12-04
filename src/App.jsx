@@ -195,6 +195,74 @@ function Solutions() {
   );
 }
 
+//contact section//
+function Contact() {
+  const empty = { name: "", email: "", company: "", phone: "", interest: "", message: "" };
+  const [f, setF] = useState(empty);
+  const [sent, setSent] = useState(false);
+  const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
+  const submit = (e) => {
+  e.preventDefault();
+
+  const body = `
+Name: ${f.name}
+Email: ${f.email}
+Company: ${f.company}
+Phone: ${f.phone}
+Area of Interest: ${f.interest}
+
+Message:
+${f.message}
+  `;
+
+  const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(
+    "Enquiry: " + f.interest
+  )}&body=${encodeURIComponent(body)}`;
+console.log("mail>>>" , mailto);
+
+  window.location.href = mailto;
+};
+  return (
+    <section id="contact" className="alt">
+      <div className="wrap two">
+        <div className="info">
+          <Head n={7} eyebrow="Contact" title="Tell us what you are protecting." text="Share the environment, the constraint or the deadline. A senior engineer will come back to you with a straight answer." />
+          <div style={{ marginTop: 32 }}>
+            <div className="card"><h3>Email</h3><a href={"mailto:" + EMAIL}>{EMAIL}</a></div>
+            <div className="card">
+              <h3>Head office</h3>
+              <p>Suite 520, 5th Floor, Anum Blessing Building, Block 7, Shahrah-e-Faisal, P.E.C.H.S., Karachi 75350</p>
+              <a href="https://maps.google.com/?cid=5322397773484661709" target="_blank" rel="noreferrer">Open in maps →</a>
+            </div>
+          </div>
+        </div>
+        <form onSubmit={submit} style={{ marginTop: 40 }}>
+          <div className="row">
+            <label>Full name<input required value={f.name} onChange={set("name")} /></label>
+            <label>Work email<input required type="email" value={f.email} onChange={set("email")} /></label>
+          </div>
+          <div className="row">
+            <label>Company<input value={f.company} onChange={set("company")} /></label>
+            <label>Phone<input type="tel" value={f.phone} onChange={set("phone")} /></label>
+          </div>
+          <label>Area of interest *
+            <select required value={f.interest} onChange={set("interest")}>
+              <option value="">Select a practice</option>
+              {INTERESTS.map((x) => <option key={x}>{x}</option>)}
+            </select>
+          </label>
+          <label>How can we help?<textarea value={f.message} onChange={set("message")} /></label>
+          <button className="btn primary" type="submit">Send enquiry</button>
+          <span className="note" style={{ margin: 0 }}>Your details stay with our team</span>
+          {sent && <span className="ok">Thank you — your enquiry is ready to send.</span>}
+        </form>
+      </div>
+    </section>
+  );
+}
+
+
+
 
 
 
@@ -209,12 +277,13 @@ export default function App() {
         <Hero />
         <About />
         <Solutions />
+        <Contact />
         {/* 
         <Why />
         <Partners />
         <Customers />
         <Careers />
-        <Contact /> */}
+         */}
       </main>
       {/* <Footer /> */}
     </>

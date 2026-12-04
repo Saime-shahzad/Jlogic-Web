@@ -103,7 +103,7 @@ header { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, v
 .stats strong { display: block;color: white; font-size: 34px; letter-spacing: -.02em; }
 .stats span { color: white; font-size: 14px; }
 .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
-.chip {  background: #b81420; padding: 7px 14px; border-radius: 99px; font-size: 13px; color: white; }
+.chip {  background: #b81420; padding: 7px 14px; border-radius: 19px; font-size: 13px; color: white; }
 /* about */
 .two { display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: start; }
 .two p { color: var(--muted); margin-bottom: 16px; }
