@@ -3,12 +3,14 @@ import navLogo from "../src/assets/nav1logo.png"
 import DC1 from "../src/assets/data-senter-1.avif"
 import ban1 from "../src/assets/ban2.jpg"
 import ban2 from "../src/assets/ban3.jpg"
+import trellixw from "../src/assets/trellix-white.png"
+import veeam from "../src/assets/veeam.png"
 // import ban3 from "../src/assets/ban4.png"
 
 const LOGO = "https://base44.app/api/apps/6b07eb9bbda80ef129282b5b/files/mp/public/6b07eb9bbda80ef129282b5b/0787b75519aa4548fc67228056fa0cc5_jlogic-logo-white.png";
 const EMAIL = "info@jlogic.com.pk";
 const BG_IMAGES = [
-  
+
   DC1,
   ban2,
   // ban3,s
@@ -16,7 +18,9 @@ const BG_IMAGES = [
 ];
 
 
-const NAV = [["About", "#about"], ["Solutions", "#solutions"], ["Why Jlogic", "#why"], ["Partners", "#partners"], ["Careers", "#careers"]];
+const NAV = [["About", "#about"],
+["Solutions", "#solutions"],
+["Why Jlogic", "#why"], ["Partners", "#partners"], ["Careers", "#careers"]];
 const SLIDES = [
   "Data centre · Infrastructure designed, deployed and supported",
   "Network · Routing, switching and wireless from design to cutover",
@@ -39,7 +43,20 @@ const WHY = [
   ["Locally accountable", "Based on Shahrah-e-Faisal in Karachi, with engineers on the ground — not a ticket queue in another time zone."],
   ["Proven process", "Best-practice frameworks and documented handover at every stage, from discovery to disaster-recovery testing."],
 ];
-const PARTNERS = ["Trellix", "FireEye", "VMware", "Adobe", "Forcepoint", "Veritas", "WatchGuard", "Barracuda", "GFI Software", "Huawei"];
+const PARTNERS = [
+  { partnerName: "Trellix", partNerImg: trellixw },
+  { partnerName: "Veem", partNerImg: veeam },
+  { partnerName: "WatchGuard", partNerImg: ban2 },
+  { partnerName: "Adobe", partNerImg: ban2 },
+  { partnerName: "FireEye", partNerImg: ban2 },
+  { partnerName: "Veem", partNerImg: ban2 },
+  { partnerName: "Huawei", partNerImg: ban2 },
+  { partnerName: "Barracuda", partNerImg: DC1 },
+  //  "FireEye", 
+  //  "VMware",
+  //   "Adobe", 
+  //   "Forcepoint", "Veritas", "WatchGuard", "Barracuda", "GFI Software", "Huawei"
+];
 const CUSTOMERS = [
   ["Banking & finance", "Segmented core infrastructure and audit-ready security controls."],
   ["Telecommunications", "High-availability networks with carrier-grade data protection."],
@@ -72,13 +89,13 @@ function useTheme() {
   const [changeImage, setChangeImage] = useState();
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
-    try { localStorage.setItem("theme", theme); } catch (e) {}
+    try { localStorage.setItem("theme", theme); } catch (e) { }
     setChangeImage(navLogo)
-  }, [theme , changeImage]);
-  return [theme, () => setTheme((t) => (t === "dark" ? "light" : "dark")) , changeImage ,() =>((setChangeImage(navLogo) )) ];
+  }, [theme, changeImage]);
+  return [theme, () => setTheme((t) => (t === "dark" ? "light" : "dark")), changeImage, () => ((setChangeImage(navLogo)))];
 }
 
-function Nav({ theme, toggle  , changeImage}) {
+function Nav({ theme, toggle, changeImage }) {
   const [open, setOpen] = useState(false);
   return (
     <header>
@@ -100,7 +117,7 @@ function Hero() {
   const [i, setI] = useState(0);
 
   // auto slide
-  
+
   useEffect(() => {
     const t = setInterval(() => setI((x) => (x + 1) % SLIDES.length), 4500);
     return () => clearInterval(t);
@@ -128,7 +145,7 @@ function Hero() {
 
       <div className="wrap">
         <div className="eyebrow">Jlogic Innovations · Karachi, Pakistan</div>
-        <h1>Secure digital world,<br />engineered.</h1>
+        <h1>Secure Digital World,<br />Engineered</h1>
         <p className="lead">We design, deploy and support the data protection, network and security foundations behind Pakistan's most demanding IT environments — from the data centre to the endpoint.</p>
         <div className="btns">
           <a className="btn primary" href="#contact">Start a conversation</a>
@@ -157,7 +174,7 @@ function About() {
     <section id="about" className="alt">
       <div className="wrap two">
         <div>
-          <Head n={1} eyebrow="About us" title="A multidisciplinary technical team, accountable for the whole stack." />
+          <Head n={1} eyebrow="About us" title="A Multidisciplinary Technical Team, Accountable For The Whole Stack" />
           <p>Jlogic Innovations exists to keep our customers ahead in a market that never stands still. Our team carries a deep, multidisciplinary technical background, which lets us take responsibility for the areas that matter most to a business rather than a single product line.</p>
           <p>We combine infrastructure and application expertise with proven process, so an engagement ends with measurable improvement instead of a stack of hardware. That is what we mean by a secure digital world.</p>
         </div>
@@ -177,7 +194,7 @@ function Solutions() {
   return (
     <section id="solutions">
       <div className="wrap">
-        <Head n={2} eyebrow="Our services" title="Seven practices, one accountable team." text="Every engagement starts with the risk you carry, not a product catalogue. These are the disciplines we deliver end to end." />
+        <Head n={2} eyebrow="Our services" title="Seven Practices, One Accountable Team" text="Every engagement starts with the risk you carry, not a product catalogue. These are the disciplines we deliver end to end." />
         <div className="grid g3">
           {SERVICES.map(([t, items], k) => (
             <div className="card" key={t}>
@@ -196,6 +213,59 @@ function Solutions() {
   );
 }
 
+/// why logic
+function Why() {
+  return (
+    <section id="why" className="alt">
+      <div className="wrap">
+        <Head n={3} eyebrow="Why Jlogic" title="Hard Problems, Solved With Speed And Discipline" text="Our solutions cross our foundational focus areas to solve the technical challenges our customers actually face." />
+        <div className="grid g2">
+          {WHY.map(([t, p], k) => (
+            <div className="card" key={t}><div className="num">{pad(k + 1)}</div><h3>{t}</h3><p>{p}</p></div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// partners///
+function Partners() {
+  return (
+    <section id="partners">
+      <div className="wrap">
+        <Head
+          n={4}
+          eyebrow="Partners"
+          title="Authorised To Deliver What We Recommend"
+          text="We work with the platforms we deploy in production, so licensing, escalation and support stay with people who know the environment."
+        />
+
+        <div className="partners">
+          {PARTNERS.map((item, index) => (
+            <div className="partner-box" key={index}>
+              <span className="partner-name">
+                {item.partnerName}
+              </span>
+
+              <img
+                src={item.partNerImg}
+                alt={item.partnerName}
+                className="partner-image"
+              />
+            </div>
+          ))}
+        </div>
+
+        <p className="note">
+          Selected technology alliances · product names belong to their respective owners
+        </p>
+      </div>
+    </section>
+  );
+}
+
+
 //contact section//
 function Contact() {
   const empty = { name: "", email: "", company: "", phone: "", interest: "", message: "" };
@@ -203,9 +273,9 @@ function Contact() {
   const [sent, setSent] = useState(false);
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
   const submit = (e) => {
-  e.preventDefault();
+    e.preventDefault();
 
-  const body = `
+    const body = `
 Name: ${f.name}
 Email: ${f.email}
 Company: ${f.company}
@@ -216,18 +286,18 @@ Message:
 ${f.message}
   `;
 
-  const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(
-    "Enquiry: " + f.interest
-  )}&body=${encodeURIComponent(body)}`;
-console.log("mail>>>" , mailto);
+    const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(
+      "Enquiry: " + f.interest
+    )}&body=${encodeURIComponent(body)}`;
+    console.log("mail>>>", mailto);
 
-  window.location.href = mailto;
-};
+    window.location.href = mailto;
+  };
   return (
     <section id="contact" className="alt">
       <div className="wrap two">
         <div className="info">
-          <Head n={7} eyebrow="Contact" title="Tell us what you are protecting." text="Share the environment, the constraint or the deadline. A senior engineer will come back to you with a straight answer." />
+          <Head n={7} eyebrow="Contact" title="Tell Us What You Are Protecting" text="Share the environment, the constraint or the deadline. A senior engineer will come back to you with a straight answer." />
           <div style={{ marginTop: 32 }}>
             <div className="card"><h3>Email</h3><a href={"mailto:" + EMAIL}>{EMAIL}</a></div>
             <div className="card">
@@ -268,20 +338,20 @@ console.log("mail>>>" , mailto);
 
 
 export default function App() {
-  const [theme, toggle , changeImage ] = useTheme();
-  console.log("theme" , changeImage);
-  
+  const [theme, toggle, changeImage] = useTheme();
+  console.log("theme", changeImage);
+
   return (
     <>
-      <Nav theme={theme} changeImage={changeImage}  toggle={toggle} />
+      <Nav theme={theme} changeImage={changeImage} toggle={toggle} />
       <main>
         <Hero />
         <About />
         <Solutions />
+        <Partners />
+        <Why />
         <Contact />
         {/* 
-        <Why />
-        <Partners />
         <Customers />
         <Careers />
          */}
