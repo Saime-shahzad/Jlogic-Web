@@ -13,8 +13,6 @@ const BG_IMAGES = [
 
   DC1,
   ban2,
-  // ban3,s
-
 ];
 
 
