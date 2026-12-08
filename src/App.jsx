@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState  , useRef} from "react";
 import navLogo from "../src/assets/nav1logo.png"
 import DC1 from "../src/assets/data-senter-1.avif"
 import ban1 from "../src/assets/ban2.jpg"
@@ -6,6 +6,8 @@ import ban2 from "../src/assets/ban3.jpg"
 import trellixw from "../src/assets/trellix-white.png"
 import veeam from "../src/assets/veeam.png"
 // import ban3 from "../src/assets/ban4.png"
+import ReCAPTCHA from "react-google-recaptcha";
+
 
 const LOGO = "https://base44.app/api/apps/6b07eb9bbda80ef129282b5b/files/mp/public/6b07eb9bbda80ef129282b5b/0787b75519aa4548fc67228056fa0cc5_jlogic-logo-white.png";
 const EMAIL = "info@jlogic.com.pk";
@@ -269,28 +271,55 @@ function Contact() {
   const empty = { name: "", email: "", company: "", phone: "", interest: "", message: "" };
   const [f, setF] = useState(empty);
   const [sent, setSent] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState(null);
+  
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
-  const submit = (e) => {
-    e.preventDefault();
+ const submit = (e) => {
+  e.preventDefault();
 
-    const body = `
-Name: ${f.name}
+  const captchaResponse = window.turnstile?.getResponse();
+
+  if (!captchaResponse) {
+    alert("Please complete the CAPTCHA before submitting the form.");
+    return;
+  }
+
+  const body = `Name: ${f.name}
 Email: ${f.email}
 Company: ${f.company}
 Phone: ${f.phone}
-Area of Interest: ${f.interest}
+Interest: ${f.interest}
+Message: ${f.message}`;
 
-Message:
-${f.message}
-  `;
+  const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(
+    "Enquiry: " + f.interest
+  )}&body=${encodeURIComponent(body)}`;
 
-    const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(
-      "Enquiry: " + f.interest
-    )}&body=${encodeURIComponent(body)}`;
-    console.log("mail>>>", mailto);
+  window.location.href = mailto;
+};
+  const captchaRef = useRef(null);
 
-    window.location.href = mailto;
-  };
+useEffect(() => {
+ const submit = (e) => {
+  e.preventDefault();
+
+  if (!captchaToken) {
+    alert("Please complete CAPTCHA first.");
+    return;
+  }
+
+  // Aapka existing mailto code yahan rahega
+};
+
+  const checkScript = setInterval(() => {
+    if (window.turnstile) {
+      clearInterval(checkScript);
+      renderCaptcha();
+    }
+  }, 200);
+
+  return () => clearInterval(checkScript);
+}, []);
   return (
     <section id="contact" className="alt">
       <div className="wrap two">
@@ -321,6 +350,11 @@ ${f.message}
             </select>
           </label>
           <label>How can we help?<textarea value={f.message} onChange={set("message")} /></label>
+        <ReCAPTCHA
+  sitekey="6Ld0PUIuAAAAAKzSDLxWV2KW-mL8wvHuN5oSnWuA"
+  onChange={(token) => setCaptchaToken(token)}
+  onExpired={() => setCaptchaToken(null)}
+/>
           <button className="btn primary" type="submit">Send enquiry</button>
           <span className="note" style={{ margin: 0 }}>Your details stay with our team</span>
           {sent && <span className="ok">Thank you — your enquiry is ready to send.</span>}
@@ -330,6 +364,32 @@ ${f.message}
   );
 }
 
+//footer section//
+function Footer() {
+  return (
+    <footer>
+      <div className="wrap">
+        <div className="fgrid">
+          <div>
+            <img className="logo" src={LOGO} alt="Jlogic Innovations" />
+            <p style={{ marginTop: 14 }}>Jlogic Innovations designs, deploys and supports enterprise infrastructure, data protection and security for organisations across Pakistan.</p>
+            <div className="tag">Secure Digital World</div>
+          </div>
+          <div><h4>Solutions</h4><ul>
+            <li><a href="#solutions">Security solutions</a></li><li><a href="#solutions">System infrastructure</a></li>
+            <li><a href="#solutions">Network infrastructure</a></li><li><a href="#solutions">Software & web</a></li></ul></div>
+          <div><h4>Company</h4><ul>
+            {[["About us", "#about"], ["Why Jlogic", "#why"], ["Partners", "#partners"], ["Careers", "#careers"], ["Contact", "#contact"]].map(([t, h]) => <li key={h}><a href={h}>{t}</a></li>)}</ul></div>
+          <div><h4>Contact</h4>
+            <p><a href={"mailto:" + EMAIL}>{EMAIL}</a></p>
+            <p>Suite 520, Anum Blessing Building, Shahrah-e-Faisal, Karachi 75350</p>
+            <a className="btn primary" style={{ marginTop: 12 }} href="#contact">Start a project</a></div>
+        </div>
+        <div className="copy"><span>© 2026 Jlogic Innovations. All rights reserved.</span><span>Karachi · Pakistan</span></div>
+      </div>
+    </footer>
+  );
+}
 
 
 
@@ -354,7 +414,7 @@ export default function App() {
         <Careers />
          */}
       </main>
-      {/* <Footer /> */}
+      <Footer />
     </>
   );
 }
