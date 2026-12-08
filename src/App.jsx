@@ -341,7 +341,7 @@ useEffect(() => {
           </div>
           <div className="row">
             <label>Company<input value={f.company} onChange={set("company")} /></label>
-            <label>Phone<input type="tel" value={f.phone} onChange={set("phone")} /></label>
+            <label>Phone<input type="number" value={f.phone} onChange={set("phone")} /></label>
           </div>
           <label>Area of interest *
             <select required value={f.interest} onChange={set("interest")}>
