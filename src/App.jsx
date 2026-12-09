@@ -264,6 +264,25 @@ function Partners() {
     </section>
   );
 }
+//career section 
+function Careers() {
+  return (
+    <section id="careers">
+      <div className="wrap">
+        <Head n={6} eyebrow="Careers" title="Engineers who like the hard problems." text="We hire for depth and curiosity. If you have built, secured or recovered systems that other people depend on, we would like to meet you." />
+        <div className="grid g3">
+          {ROLES.map(([t, p], k) => (
+            <div className="card" key={t}><div className="num">{pad(k + 1)}</div><h3>{t}</h3><p>{p}</p></div>
+          ))}
+        </div>
+        <div className="cta-row">
+          <a className="btn primary" href="#contact">Introduce yourself</a>
+          <span className="note" style={{ margin: 0 }}>Send your CV to <a href={"mailto:" + EMAIL} style={{ color: "var(--accent)" }}>{EMAIL}</a></span>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 
 //contact section//
@@ -412,10 +431,10 @@ export default function App() {
         <Solutions />
         <Partners />
         <Why />
+        <Careers />
         <Contact />
         {/* 
         <Customers />
-        <Careers />
          */}
       </main>
       <Footer />
