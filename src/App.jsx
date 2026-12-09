@@ -274,6 +274,7 @@ function Contact() {
   const [captchaToken, setCaptchaToken] = useState(null);
   
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
+  
  const submit = (e) => {
   e.preventDefault();
 
@@ -349,12 +350,15 @@ useEffect(() => {
               {INTERESTS.map((x) => <option key={x}>{x}</option>)}
             </select>
           </label>
-          <label>How can we help?<textarea value={f.message} onChange={set("message")} /></label>
-        <ReCAPTCHA
-  sitekey="6Ld0PUIuAAAAAKzSDLxWV2KW-mL8wvHuN5oSnWuA"
-  onChange={(token) => setCaptchaToken(token)}
-  onExpired={() => setCaptchaToken(null)}
-/>
+          
+           <label>How can we help?<textarea value={f.message} onChange={set("message")} /></label>
+      {(f.email && f.interest && f.message && f.name && f.phone) ? (
+  <ReCAPTCHA
+    sitekey="6Ld0PUIuAAAAAKzSDLxWV2KW-mL8wvHuN5oSnWuA"
+    onChange={(token) => setCaptchaToken(token)}
+    onExpired={() => setCaptchaToken(null)}
+  />
+) : null}
           <button className="btn primary" type="submit">Send enquiry</button>
           <span className="note" style={{ margin: 0 }}>Your details stay with our team</span>
           {sent && <span className="ok">Thank you — your enquiry is ready to send.</span>}
