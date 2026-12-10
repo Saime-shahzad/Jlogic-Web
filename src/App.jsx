@@ -284,6 +284,21 @@ function Careers() {
   );
 }
 
+///cutomer section//
+function Customers() {
+  return (
+    <section className="alt">
+      <div className="wrap">
+        <Head n={5} eyebrow="Customers" title="Where our work runs." text="Regulated, high-availability environments where downtime has a cost and a paper trail matters." />
+        <div className="grid g3">
+          {CUSTOMERS.map(([t, p], k) => (
+            <div className="card" key={t}><div className="num">{pad(k + 1)}</div><h3>{t}</h3><p>{p}</p></div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 
 //contact section//
 function Contact() {
@@ -432,9 +447,9 @@ export default function App() {
         <Partners />
         <Why />
         <Careers />
+        <Customers />
         <Contact />
         {/* 
-        <Customers />
          */}
       </main>
       <Footer />
