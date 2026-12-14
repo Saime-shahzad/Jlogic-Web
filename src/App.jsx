@@ -455,7 +455,7 @@ useEffect(() => {
             <label>Company<input value={f.company} onChange={set("company")} /></label>
             <label>Phone<input type="number" value={f.phone} onChange={set("phone")} /></label>
           </div>
-          <label>Area of uyguyguy interest *
+          <label>Area of interest *
             <select required value={f.interest} onChange={set("interest")}>
               <option value="">Select a practice</option>
               {INTERESTS.map((x) => <option key={x}>{x}</option>)}
