@@ -106,6 +106,7 @@ function Head({ n, eyebrow, title, text }) {
       <div className="eyebrow">{pad(n)} — {eyebrow}</div>
       <h2>{title}</h2>
       {text && <p className="lead">{text}</p>}
+      
     </>
   );
 }
