@@ -20,6 +20,8 @@ import proxmox from "../src/assets/proxmox-logo.png";
 import h3c from "../src/assets/h3c-logo.png";
 import hp from "../src/assets/hp-logo.png";
 import dell from "../src/assets/Dell.webp";
+import Alfalah from "../src/assets/Alfalah.png";
+import pnsc from "../src/assets/pnsc.png";
 // import ban3 from "../src/assets/ban4.png"
 import ReCAPTCHA from "react-google-recaptcha";
 
@@ -35,7 +37,11 @@ const BG_IMAGES = [
 
 const NAV = [["About", "#about"],
 ["Solutions", "#solutions"],
-["Why Jlogic", "#why"], ["Partners", "#partners"], ["Careers", "#careers"]];
+["Why Jlogic", "#why"],
+ 
+
+["Partners", "#partners"],
+ ["Blogs", "#blogs"], ["Careers", "#careers"]];
 const SLIDES = [
   "Data centre · Infrastructure designed, deployed and supported",
   "Network · Routing, switching and wireless from design to cutover",
@@ -96,6 +102,47 @@ const ROLES = [
   ["Network engineering", "Routing, switching and wireless projects from design to cutover."],
   ["Application development", "Web and mobile products built on modern stacks."],
 ];
+
+const BLOGS = [
+  {
+    id: 1,
+    client: "TCS",
+      logo: huawei,
+
+    category: "Cybersecurity",
+    date: "Technology Insights",
+    title: "Building Stronger Cybersecurity for Financial Institutions",
+    description:
+      "Discover how enterprise security, endpoint protection and network defence help financial organisations protect critical information.",
+    href: ban2,
+  },
+  {
+    id: 2,
+    client: "PNSC",
+           logo: pnsc,
+
+
+    category: "Network Infrastructure",
+    date: "Infrastructure Insights",
+    title: "Designing Reliable and High-Availability Networks",
+    description:
+      "Explore the importance of resilient network architecture, intelligent routing and reliable infrastructure.",
+    image: veeam,
+  },
+  {
+    id: 3,
+    client: "Alfalah Asset Mangement",
+   logo: Alfalah,
+
+    category: "Data Protection",
+    date: "Data Protection Insights",
+    title: "Why Backup and Disaster Recovery Matter",
+    description:
+      "Learn how business continuity strategies and disaster recovery planning help organisations stay operational.",
+    image: "#contact",
+  },
+];
+
 const INTERESTS = ["Security solutions", "System infrastructure", "Network infrastructure", "Enterprise & security management", "Value-added services", "Software development", "Web development", "Careers"];
 
 const pad = (n) => String(n).padStart(2, "0");
@@ -448,7 +495,7 @@ function Footer() {
             <li><a href="#solutions">Security solutions</a></li><li><a href="#solutions">System infrastructure</a></li>
             <li><a href="#solutions">Network infrastructure</a></li><li><a href="#solutions">Software & web</a></li></ul></div>
           <div><h4>Company</h4><ul>
-            {[["About us", "#about"], ["Why Jlogic", "#why"], ["Partners", "#partners"], ["Careers", "#careers"], ["Contact", "#contact"]].map(([t, h]) => <li key={h}><a href={h}>{t}</a></li>)}</ul></div>
+            {[["About us", "#about"], ["Why Jlogic", "#why"], ["Partners", "#partners"], ["Careers", "#careers"],["Blogs", "#blogs"],, ["Contact", "#contact"]].map(([t, h]) => <li key={h}><a href={h}>{t}</a></li>)}</ul></div>
           <div><h4>Contact</h4>
             <p><a href={"mailto:" + EMAIL}>{EMAIL}</a></p>
             <p>Suite 520, Anum Blessing Building, Shahrah-e-Faisal, Karachi 75350</p>
@@ -459,6 +506,52 @@ function Footer() {
     </footer>
   );
 }
+
+
+///blog ection
+
+
+
+
+function Blogs() {
+  return (
+    <section id="blogs" className="blogs-section">
+      <div className="wrap">
+        <Head
+          eyebrow="Our Blogs"
+          title="Clients And There Reviews"
+          description="Stay updated with the latest trends, tips and insights from JLogic Innovations."
+        />
+
+        <div className="blog-marquee">
+          <div className="blog-marquee-track">
+            {[...BLOGS, ...BLOGS].map((blog, index) => (
+              <article className="envelope-card" key={`${blog.id}-${index}`}>
+                <div className="client-review-logo">
+                  <img src={blog.logo} alt={blog.client} />
+                </div>
+
+                <div className="client-review-divider" />
+
+                <div className="client-review-content">
+                  <h3>{blog.client}</h3>
+
+                  <div className="client-review-rating">
+                    <span className="client-review-stars">★★★★★</span>
+                    <span>5.0</span>
+                  </div>
+
+                  <p>{blog.description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 
 
 
@@ -478,6 +571,7 @@ export default function App() {
         <Partners />
         <Why />
         <Careers />
+        <Blogs />
         <Customers />
         <Contact />
 
