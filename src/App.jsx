@@ -38,7 +38,7 @@ const NAV = [
   ["Solutions", "#solutions"],
   ["Why Jlogic", "#why"],
   ["Partners", "#partners"],
-  ["Blogs", "#blogs"],
+  ["Clients", "#blogs"],
   ["Careers", "#careers"],
 ];
 
