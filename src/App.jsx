@@ -1,8 +1,9 @@
 import { useEffect, useState, useRef } from "react";
 import navLogo from "../src/assets/nav1logo.png";
 import DC1 from "../src/assets/data-senter-1.avif";
-import ban1 from "../src/assets/ban2.jpg";
+import ban1 from "../src/assets/ban1.jpeg";
 import ban2 from "../src/assets/ban3.jpg";
+import ban21 from "../src/assets/ban21.webp";
 import trellixw from "../src/assets/trellix-white.png";
 import veeam from "../src/assets/veeam.png";
 import watchguard from "../src/assets/watchguard-logo.svg";
@@ -31,7 +32,7 @@ const LOGO =
 
 const EMAIL = "info@jlogic.com.pk";
 
-const BG_IMAGES = [DC1, ban2];
+const BG_IMAGES = [ban1,DC1 , ban21];
 
 const NAV = [
   ["About", "#about"],
@@ -183,7 +184,7 @@ function useTheme() {
     return (
       localStorage.getItem("theme") ||
       document.documentElement.getAttribute("data-theme") ||
-      "dark"
+      "light"
     );
   });
 
