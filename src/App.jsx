@@ -184,7 +184,7 @@ function useTheme() {
     return (
       localStorage.getItem("theme") ||
       document.documentElement.getAttribute("data-theme") ||
-      "light"
+      "dark"
     );
   });
 
@@ -809,7 +809,7 @@ function Blogs() {
       <div className="wrap">
         <Head
           eyebrow="Our Blogs"
-          title="Clients And Their Reviews"
+          title="Clients And Reviews"
           text="Stay updated with the latest trends, tips and insights from JLogic Innovations."
         />
 
